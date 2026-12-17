@@ -1,5 +1,8 @@
 # determinize
 
+[![CI](https://github.com/iamdgarcia/determinize/actions/workflows/ci.yml/badge.svg)](https://github.com/iamdgarcia/determinize/actions/workflows/ci.yml)
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/iamdgarcia/determinize/releases/tag/v0.2.0)
+
 Compile what your coding agent actually does into deterministic flows. The
 point is cost: everything in an agent trajectory that can be deterministic
 should be deterministic, because the model is the most expensive component in
@@ -27,6 +30,7 @@ $ python determinize.py ~/.claude/projects/<proj>/session.jsonl --out report --s
 | `repeat_read` | the same file read again with no edit in between | `flows/ctx.sh` bundle / project map |
 | `readonly_rerun` | identical read-only commands re-run with no edit between | capture the result once; script per repeated query |
 | `verify_rerun` | test/lint invocations re-typed | single `flows/verify.sh` entrypoint |
+| `hanging_git` | network git (fetch/clone/pull/ls-remote) run bare in a shell call, no timeout | `flows/gitwrap.py`: python subprocess wrapper, timeout=100, exit 124 on hang |
 
 ## The numbers on one real session
 

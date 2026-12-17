@@ -44,6 +44,9 @@ the trajectory already did is pure savings.
      (timeout value, env preamble) and replace the raw command everywhere.
    - `flows/verify.sh`: replace the re-typed test/lint invocations with one
      entrypoint.
+   - `flows/gitwrap.py`: replace bare network git (fetch/clone/pull/ls-remote)
+     with `python flows/gitwrap.py fetch origin main`; a hung transport dies at
+     100s with exit 124 instead of pinning the session.
    - `repeat_read` / `context_dump`: add the excerpt budget (2k chars,
      matched lines only) to the reader script or a PreToolUse hook.
    - `CLAUDE-ADDENDUM.md`: append to the project's CLAUDE.md so the rules hold
